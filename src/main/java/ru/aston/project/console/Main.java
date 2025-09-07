@@ -2,6 +2,8 @@ package ru.aston.project.console;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import ru.aston.project.dao.UserDAO;
+import ru.aston.project.dao.UserDAOImpl;
 import ru.aston.project.entity.User;
 import ru.aston.project.exception.UserServiceException;
 import ru.aston.project.service.UserService;
@@ -13,7 +15,8 @@ import java.util.Scanner;
 
 public class Main {
     private static final Logger logger = LogManager.getLogger(Main.class);
-    private static final UserService userService = new UserService();
+    private static final UserDAO userDAO = new UserDAOImpl();
+    private static final UserService userService = new UserService(userDAO);
     private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {

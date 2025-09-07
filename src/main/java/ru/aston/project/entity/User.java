@@ -31,6 +31,13 @@ public class User {
         this.createdAt = LocalDateTime.now();
     }
 
+    public User(Long id,String name, String email, Integer age){
+        this.id=id;
+        this.name=name;
+        this.email=email;
+        this.age=age;
+    }
+
     public User(String name, String email, Integer age) {
         this.name = name;
         this.email = email;

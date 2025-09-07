@@ -32,6 +32,29 @@ public class HibernateUtil {
         }
     }
 
+    public static void buildSessionFactory(String configFileName) {
+        try {
+            if (sessionFactory != null && !sessionFactory.isClosed()) {
+                sessionFactory.close();
+            }
+
+            StandardServiceRegistry standardRegistry = new StandardServiceRegistryBuilder()
+                    .configure(configFileName)
+                    .build();
+
+            Metadata metadata = new MetadataSources(standardRegistry)
+                    .getMetadataBuilder()
+                    .build();
+
+            sessionFactory = metadata.getSessionFactoryBuilder().build();
+            logger.info("Hibernate SessionFactory created successfully from {}", configFileName);
+
+        } catch (Exception e) {
+            logger.error("Failed to create Hibernate SessionFactory from {}", configFileName, e);
+            throw new RuntimeException("Failed to build SessionFactory", e);
+        }
+    }
+
     public static SessionFactory getSessionFactory() {
         return sessionFactory;
     }

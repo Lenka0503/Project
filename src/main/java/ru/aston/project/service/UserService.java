@@ -12,7 +12,13 @@ import java.util.Optional;
 
 public class UserService {
     private static final Logger logger = LogManager.getLogger(UserService.class);
-    private final UserDAO userDAO = new UserDAOImpl();
+    private  UserDAO userDAO = new UserDAOImpl();
+
+    public UserService(UserDAO userDAO) { this.userDAO = userDAO; }
+
+    public void setUserDAO(UserDAO userDAO) {
+        this.userDAO = userDAO;
+    }
 
     public User createUser(String name, String email, int age) throws UserServiceException {
         logger.info("Creating user: name={}, email={}, age={}", name, email, age);
@@ -44,6 +50,7 @@ public class UserService {
         }
 
         Optional<User> existingUser = userDAO.findById(id);
+        logger.info("findById called for id={}", id);
         if (existingUser.isEmpty()) {
             throw new UserServiceException("User not found with ID: " + id);
         }
